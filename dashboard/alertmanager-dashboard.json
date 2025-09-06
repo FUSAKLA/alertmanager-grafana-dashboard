@@ -188,7 +188,6 @@
         {
           "expr": "count(alertmanager_build_info{instance=~\"$instance\"})",
           "format": "time_series",
-          "intervalFactor": 1,
           "refId": "A"
         }
       ],
@@ -337,21 +336,18 @@
           "expr": "time() - (alertmanager_build_info{instance=~\"$instance\"} * on (instance, cluster, job) group_left process_start_time_seconds{instance=~\"$instance\"})",
           "format": "table",
           "instant": true,
-          "intervalFactor": 1,
           "refId": "A"
         },
         {
           "expr": "time() - alertmanager_config_last_reload_success_timestamp_seconds{instance=~\"$instance\"}",
           "format": "table",
           "instant": true,
-          "intervalFactor": 1,
           "refId": "B"
         },
         {
           "expr": "alertmanager_config_last_reload_successful{instance=~\"$instance\"}",
           "format": "table",
           "instant": true,
-          "intervalFactor": 1,
           "refId": "C"
         }
       ],
@@ -424,7 +420,6 @@
         {
           "expr": "max(alertmanager_cluster_members{instance=~\"$instance\"})",
           "format": "time_series",
-          "intervalFactor": 1,
           "refId": "A"
         }
       ],
@@ -505,7 +500,6 @@
         {
           "expr": "max(alertmanager_alerts{state=\"active\", instance=~\"$instance\"})",
           "format": "time_series",
-          "intervalFactor": 1,
           "refId": "A"
         }
       ],
@@ -586,7 +580,6 @@
         {
           "expr": "max(alertmanager_alerts{state=\"suppressed\", instance=~\"$instance\"})",
           "format": "time_series",
-          "intervalFactor": 1,
           "refId": "A"
         }
       ],
@@ -667,7 +660,6 @@
         {
           "expr": "max(alertmanager_silences{state=\"active\", instance=~\"$instance\"})",
           "format": "time_series",
-          "intervalFactor": 1,
           "refId": "A"
         }
       ],
@@ -751,7 +743,6 @@
         {
           "expr": "sum(increase(alertmanager_notifications_total{instance=~\"$instance\"}[$__interval])) by (integration)",
           "format": "time_series",
-          "intervalFactor": 1,
           "legendFormat": "{{ integration}}",
           "refId": "B"
         },
@@ -760,7 +751,6 @@
           "format": "time_series",
           "hide": false,
           "interval": "",
-          "intervalFactor": 1,
           "legendFormat": "Failed {{ integration }}",
           "refId": "A"
         }
@@ -863,7 +853,6 @@
         {
           "expr": "sum(histogram_quantile(0.9,rate(alertmanager_notification_latency_seconds_bucket{instance=~\"$instance\"}[$__interval]))) by (integration)",
           "format": "time_series",
-          "intervalFactor": 1,
           "legendFormat": "0.9q {{ integration }}",
           "refId": "B"
         },
@@ -871,7 +860,6 @@
           "expr": "sum(histogram_quantile(0.99,rate(alertmanager_notification_latency_seconds_bucket{instance=~\"$instance\"}[$__interval]))) by (integration)",
           "format": "time_series",
           "interval": "",
-          "intervalFactor": 1,
           "legendFormat": "0.99q  {{ integration }}",
           "refId": "A"
         }
@@ -981,7 +969,6 @@
         {
           "expr": "sum(alertmanager_alerts{instance=~\"$instance\"}) by (state)",
           "format": "time_series",
-          "intervalFactor": 1,
           "legendFormat": "{{state}}",
           "refId": "A"
         }
@@ -1080,7 +1067,6 @@
           "expr": "sum(increase(alertmanager_alerts_received_total{instance=~\"$instance\"}[$__interval])) by (status)",
           "format": "time_series",
           "interval": "",
-          "intervalFactor": 1,
           "legendFormat": "{{ status }}",
           "refId": "A"
         }
@@ -1191,7 +1177,6 @@
             {
               "expr": "alertmanager_cluster_health_score{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Cluster health score",
               "refId": "A"
             }
@@ -1293,7 +1278,6 @@
             {
               "expr": "alertmanager_cluster_health_score{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Cluster health score",
               "refId": "A"
             }
@@ -1395,7 +1379,6 @@
             {
               "expr": "alertmanager_cluster_health_score{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Cluster health score",
               "refId": "A"
             }
@@ -1497,7 +1480,6 @@
             {
               "expr": "alertmanager_cluster_health_score{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Cluster health score",
               "refId": "A"
             }
@@ -1598,14 +1580,12 @@
             {
               "expr": "alertmanager_cluster_members{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Number of cluster members",
               "refId": "A"
             },
             {
               "expr": "alertmanager_cluster_failed_peers{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Number of failed peers",
               "refId": "B"
             }
@@ -1707,14 +1687,12 @@
             {
               "expr": "alertmanager_cluster_members{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Number of cluster members",
               "refId": "A"
             },
             {
               "expr": "alertmanager_cluster_failed_peers{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Number of failed peers",
               "refId": "B"
             }
@@ -1816,14 +1794,12 @@
             {
               "expr": "alertmanager_cluster_members{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Number of cluster members",
               "refId": "A"
             },
             {
               "expr": "alertmanager_cluster_failed_peers{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Number of failed peers",
               "refId": "B"
             }
@@ -1925,14 +1901,12 @@
             {
               "expr": "alertmanager_cluster_members{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Number of cluster members",
               "refId": "A"
             },
             {
               "expr": "alertmanager_cluster_failed_peers{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Number of failed peers",
               "refId": "B"
             }
@@ -2033,14 +2007,12 @@
             {
               "expr": "increase(alertmanager_cluster_peers_left_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Cluster joined peers",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_cluster_peers_joined_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Cluster left peers",
               "refId": "B"
             }
@@ -2142,14 +2114,12 @@
             {
               "expr": "increase(alertmanager_cluster_peers_left_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Cluster joined peers",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_cluster_peers_joined_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Cluster left peers",
               "refId": "B"
             }
@@ -2251,14 +2221,12 @@
             {
               "expr": "increase(alertmanager_cluster_peers_left_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Cluster joined peers",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_cluster_peers_joined_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Cluster left peers",
               "refId": "B"
             }
@@ -2360,14 +2328,12 @@
             {
               "expr": "increase(alertmanager_cluster_peers_left_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Cluster joined peers",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_cluster_peers_joined_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Cluster left peers",
               "refId": "B"
             }
@@ -2468,14 +2434,12 @@
             {
               "expr": "increase(alertmanager_cluster_reconnections_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Sucessful reconnections",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_cluster_reconnections_failed_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Failed reconnections",
               "refId": "B"
             }
@@ -2577,14 +2541,12 @@
             {
               "expr": "increase(alertmanager_cluster_reconnections_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Sucessful reconnections",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_cluster_reconnections_failed_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Failed reconnections",
               "refId": "B"
             }
@@ -2686,14 +2648,12 @@
             {
               "expr": "increase(alertmanager_cluster_reconnections_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Sucessful reconnections",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_cluster_reconnections_failed_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Failed reconnections",
               "refId": "B"
             }
@@ -2795,14 +2755,12 @@
             {
               "expr": "increase(alertmanager_cluster_reconnections_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Sucessful reconnections",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_cluster_reconnections_failed_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Failed reconnections",
               "refId": "B"
             }
@@ -2910,14 +2868,12 @@
             {
               "expr": "sum(increase(alertmanager_cluster_messages_sent_total{instance=~\"$instance\"}[$__interval])) by (msg_type)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "sent {{msg_type}}",
               "refId": "A"
             },
             {
               "expr": "sum(increase(alertmanager_cluster_messages_received_total{instance=~\"$instance\"}[$__interval])) by (msg_type)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "received {{msg_type}}",
               "refId": "B"
             }
@@ -3026,14 +2982,12 @@
             {
               "expr": "sum(increase(alertmanager_cluster_messages_sent_total{instance=~\"$instance\"}[$__interval])) by (msg_type)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "sent {{msg_type}}",
               "refId": "A"
             },
             {
               "expr": "sum(increase(alertmanager_cluster_messages_received_total{instance=~\"$instance\"}[$__interval])) by (msg_type)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "received {{msg_type}}",
               "refId": "B"
             }
@@ -3142,14 +3096,12 @@
             {
               "expr": "sum(increase(alertmanager_cluster_messages_sent_total{instance=~\"$instance\"}[$__interval])) by (msg_type)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "sent {{msg_type}}",
               "refId": "A"
             },
             {
               "expr": "sum(increase(alertmanager_cluster_messages_received_total{instance=~\"$instance\"}[$__interval])) by (msg_type)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "received {{msg_type}}",
               "refId": "B"
             }
@@ -3258,14 +3210,12 @@
             {
               "expr": "sum(increase(alertmanager_cluster_messages_sent_total{instance=~\"$instance\"}[$__interval])) by (msg_type)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "sent {{msg_type}}",
               "refId": "A"
             },
             {
               "expr": "sum(increase(alertmanager_cluster_messages_received_total{instance=~\"$instance\"}[$__interval])) by (msg_type)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "received {{msg_type}}",
               "refId": "B"
             }
@@ -3373,14 +3323,12 @@
             {
               "expr": "sum(increase(alertmanager_cluster_messages_sent_size_total{instance=~\"$instance\"}[$__interval])) by (msg_type)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "sent {{msg_type}}",
               "refId": "A"
             },
             {
               "expr": "sum(increase(alertmanager_cluster_messages_received_size_total{instance=~\"$instance\"}[$__interval])) by (msg_type)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "received {{msg_type}}",
               "refId": "B"
             }
@@ -3489,14 +3437,12 @@
             {
               "expr": "sum(increase(alertmanager_cluster_messages_sent_size_total{instance=~\"$instance\"}[$__interval])) by (msg_type)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "sent {{msg_type}}",
               "refId": "A"
             },
             {
               "expr": "sum(increase(alertmanager_cluster_messages_received_size_total{instance=~\"$instance\"}[$__interval])) by (msg_type)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "received {{msg_type}}",
               "refId": "B"
             }
@@ -3605,14 +3551,12 @@
             {
               "expr": "sum(increase(alertmanager_cluster_messages_sent_size_total{instance=~\"$instance\"}[$__interval])) by (msg_type)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "sent {{msg_type}}",
               "refId": "A"
             },
             {
               "expr": "sum(increase(alertmanager_cluster_messages_received_size_total{instance=~\"$instance\"}[$__interval])) by (msg_type)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "received {{msg_type}}",
               "refId": "B"
             }
@@ -3721,14 +3665,12 @@
             {
               "expr": "sum(increase(alertmanager_cluster_messages_sent_size_total{instance=~\"$instance\"}[$__interval])) by (msg_type)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "sent {{msg_type}}",
               "refId": "A"
             },
             {
               "expr": "sum(increase(alertmanager_cluster_messages_received_size_total{instance=~\"$instance\"}[$__interval])) by (msg_type)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "received {{msg_type}}",
               "refId": "B"
             }
@@ -3828,14 +3770,12 @@
             {
               "expr": "alertmanager_cluster_messages_pruned_total{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Pruned messaged",
               "refId": "A"
             },
             {
               "expr": "alertmanager_cluster_messages_queued{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Queued messages",
               "refId": "B"
             }
@@ -3936,14 +3876,12 @@
             {
               "expr": "alertmanager_cluster_messages_pruned_total{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Pruned messaged",
               "refId": "A"
             },
             {
               "expr": "alertmanager_cluster_messages_queued{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Queued messages",
               "refId": "B"
             }
@@ -4044,14 +3982,12 @@
             {
               "expr": "alertmanager_cluster_messages_pruned_total{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Pruned messaged",
               "refId": "A"
             },
             {
               "expr": "alertmanager_cluster_messages_queued{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Queued messages",
               "refId": "B"
             }
@@ -4152,14 +4088,12 @@
             {
               "expr": "alertmanager_cluster_messages_pruned_total{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Pruned messaged",
               "refId": "A"
             },
             {
               "expr": "alertmanager_cluster_messages_queued{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Queued messages",
               "refId": "B"
             }
@@ -4279,21 +4213,18 @@
               "expr": "increase(alertmanager_oversized_gossip_message_sent_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "{{key}}",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_oversized_gossip_message_dropped_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "dropped {{key}}",
               "refId": "B"
             },
             {
               "expr": "increase(alertmanager_oversized_gossip_message_failure_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "failed {{key}}",
               "refId": "C"
             }
@@ -4400,21 +4331,18 @@
               "expr": "increase(alertmanager_oversized_gossip_message_sent_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "{{key}}",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_oversized_gossip_message_dropped_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "dropped {{key}}",
               "refId": "B"
             },
             {
               "expr": "increase(alertmanager_oversized_gossip_message_failure_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "failed {{key}}",
               "refId": "C"
             }
@@ -4521,21 +4449,18 @@
               "expr": "increase(alertmanager_oversized_gossip_message_sent_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "{{key}}",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_oversized_gossip_message_dropped_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "dropped {{key}}",
               "refId": "B"
             },
             {
               "expr": "increase(alertmanager_oversized_gossip_message_failure_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "failed {{key}}",
               "refId": "C"
             }
@@ -4642,21 +4567,18 @@
               "expr": "increase(alertmanager_oversized_gossip_message_sent_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "{{key}}",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_oversized_gossip_message_dropped_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "dropped {{key}}",
               "refId": "B"
             },
             {
               "expr": "increase(alertmanager_oversized_gossip_message_failure_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "failed {{key}}",
               "refId": "C"
             }
@@ -4757,7 +4679,6 @@
               "expr": "histogram_quantile(1,rate(alertmanager_oversize_gossip_message_duration_seconds_bucket{instance=~\"$instance\"}[$__interval]))",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "{{key}}",
               "refId": "A"
             }
@@ -4859,7 +4780,6 @@
               "expr": "histogram_quantile(1,rate(alertmanager_oversize_gossip_message_duration_seconds_bucket{instance=~\"$instance\"}[$__interval]))",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "{{key}}",
               "refId": "A"
             }
@@ -4961,7 +4881,6 @@
               "expr": "histogram_quantile(1,rate(alertmanager_oversize_gossip_message_duration_seconds_bucket{instance=~\"$instance\"}[$__interval]))",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "{{key}}",
               "refId": "A"
             }
@@ -5063,7 +4982,6 @@
               "expr": "histogram_quantile(1,rate(alertmanager_oversize_gossip_message_duration_seconds_bucket{instance=~\"$instance\"}[$__interval]))",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "{{key}}",
               "refId": "A"
             }
@@ -5164,14 +5082,12 @@
               "expr": "increase(alertmanager_silences_gossip_messages_propagated_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "silences",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_nflog_gossip_messages_propagated_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "nf_log",
               "refId": "B"
             }
@@ -5273,14 +5189,12 @@
               "expr": "increase(alertmanager_silences_gossip_messages_propagated_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "silences",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_nflog_gossip_messages_propagated_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "nf_log",
               "refId": "B"
             }
@@ -5382,14 +5296,12 @@
               "expr": "increase(alertmanager_silences_gossip_messages_propagated_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "silences",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_nflog_gossip_messages_propagated_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "nf_log",
               "refId": "B"
             }
@@ -5491,14 +5403,12 @@
               "expr": "increase(alertmanager_silences_gossip_messages_propagated_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "silences",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_nflog_gossip_messages_propagated_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "nf_log",
               "refId": "B"
             }
@@ -5612,14 +5522,12 @@
             {
               "expr": "increase(alertmanager_nflog_queries_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Nf log query count",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_nflog_query_errors_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Nf log query errors",
               "refId": "B"
             }
@@ -5720,14 +5628,12 @@
             {
               "expr": "increase(alertmanager_nflog_queries_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Nf log query count",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_nflog_query_errors_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Nf log query errors",
               "refId": "B"
             }
@@ -5828,14 +5734,12 @@
             {
               "expr": "increase(alertmanager_nflog_queries_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Nf log query count",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_nflog_query_errors_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Nf log query errors",
               "refId": "B"
             }
@@ -5936,14 +5840,12 @@
             {
               "expr": "increase(alertmanager_nflog_queries_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Nf log query count",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_nflog_query_errors_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Nf log query errors",
               "refId": "B"
             }
@@ -6043,7 +5945,6 @@
             {
               "expr": "histogram_quantile(1,rate(alertmanager_nflog_query_duration_seconds_bucket{instance=~\"$instance\"}[$__interval]))",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Nf log query duration",
               "refId": "A"
             }
@@ -6144,7 +6045,6 @@
             {
               "expr": "histogram_quantile(1,rate(alertmanager_nflog_query_duration_seconds_bucket{instance=~\"$instance\"}[$__interval]))",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Nf log query duration",
               "refId": "A"
             }
@@ -6245,7 +6145,6 @@
             {
               "expr": "histogram_quantile(1,rate(alertmanager_nflog_query_duration_seconds_bucket{instance=~\"$instance\"}[$__interval]))",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Nf log query duration",
               "refId": "A"
             }
@@ -6346,7 +6245,6 @@
             {
               "expr": "histogram_quantile(1,rate(alertmanager_nflog_query_duration_seconds_bucket{instance=~\"$instance\"}[$__interval]))",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Nf log query duration",
               "refId": "A"
             }
@@ -6446,7 +6344,6 @@
             {
               "expr": "alertmanager_nflog_snapshot_size_bytes{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Nf log snapshot size",
               "refId": "A"
             }
@@ -6547,7 +6444,6 @@
             {
               "expr": "alertmanager_nflog_snapshot_size_bytes{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Nf log snapshot size",
               "refId": "A"
             }
@@ -6648,7 +6544,6 @@
             {
               "expr": "alertmanager_nflog_snapshot_size_bytes{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Nf log snapshot size",
               "refId": "A"
             }
@@ -6749,7 +6644,6 @@
             {
               "expr": "alertmanager_nflog_snapshot_size_bytes{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Nf log snapshot size",
               "refId": "A"
             }
@@ -6850,7 +6744,6 @@
               "expr": "rate(alertmanager_nflog_snapshot_duration_seconds_sum{instance=~\"$instance\"}[$__interval]) / rate(alertmanager_nflog_snapshot_duration_seconds_sum{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Nf log snapshot size",
               "refId": "A"
             }
@@ -6952,7 +6845,6 @@
               "expr": "rate(alertmanager_nflog_snapshot_duration_seconds_sum{instance=~\"$instance\"}[$__interval]) / rate(alertmanager_nflog_snapshot_duration_seconds_sum{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Nf log snapshot size",
               "refId": "A"
             }
@@ -7054,7 +6946,6 @@
               "expr": "rate(alertmanager_nflog_snapshot_duration_seconds_sum{instance=~\"$instance\"}[$__interval]) / rate(alertmanager_nflog_snapshot_duration_seconds_sum{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Nf log snapshot size",
               "refId": "A"
             }
@@ -7156,7 +7047,6 @@
               "expr": "rate(alertmanager_nflog_snapshot_duration_seconds_sum{instance=~\"$instance\"}[$__interval]) / rate(alertmanager_nflog_snapshot_duration_seconds_sum{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Nf log snapshot size",
               "refId": "A"
             }
@@ -7256,7 +7146,6 @@
             {
               "expr": "alertmanager_nflog_gc_duration_seconds{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Cluster joined peers",
               "refId": "A"
             }
@@ -7357,7 +7246,6 @@
             {
               "expr": "alertmanager_nflog_gc_duration_seconds{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Cluster joined peers",
               "refId": "A"
             }
@@ -7458,7 +7346,6 @@
             {
               "expr": "alertmanager_nflog_gc_duration_seconds{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Cluster joined peers",
               "refId": "A"
             }
@@ -7559,7 +7446,6 @@
             {
               "expr": "alertmanager_nflog_gc_duration_seconds{instance=~\"$instance\"}",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Cluster joined peers",
               "refId": "A"
             }
@@ -7674,7 +7560,6 @@
               "expr": "alertmanager_silences{instance=~\"$instance\"}",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "{{state}}",
               "refId": "A"
             }
@@ -7776,7 +7661,6 @@
               "expr": "alertmanager_silences{instance=~\"$instance\"}",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "{{state}}",
               "refId": "A"
             }
@@ -7878,7 +7762,6 @@
               "expr": "alertmanager_silences{instance=~\"$instance\"}",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "{{state}}",
               "refId": "A"
             }
@@ -7980,7 +7863,6 @@
               "expr": "alertmanager_silences{instance=~\"$instance\"}",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "{{state}}",
               "refId": "A"
             }
@@ -8081,14 +7963,12 @@
               "expr": "increase(alertmanager_silences_queries_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces query count",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_silences_query_errors_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Silecnces query fails",
               "refId": "B"
             }
@@ -8190,14 +8070,12 @@
               "expr": "increase(alertmanager_silences_queries_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces query count",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_silences_query_errors_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Silecnces query fails",
               "refId": "B"
             }
@@ -8299,14 +8177,12 @@
               "expr": "increase(alertmanager_silences_queries_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces query count",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_silences_query_errors_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Silecnces query fails",
               "refId": "B"
             }
@@ -8408,14 +8284,12 @@
               "expr": "increase(alertmanager_silences_queries_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces query count",
               "refId": "A"
             },
             {
               "expr": "increase(alertmanager_silences_query_errors_total{instance=~\"$instance\"}[$__interval])",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Silecnces query fails",
               "refId": "B"
             }
@@ -8516,7 +8390,6 @@
               "expr": "histogram_quantile(1,rate(alertmanager_silences_query_duration_seconds_bucket{instance=~\"$instance\"}[$__interval]))",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces query duration",
               "refId": "A"
             }
@@ -8618,7 +8491,6 @@
               "expr": "histogram_quantile(1,rate(alertmanager_silences_query_duration_seconds_bucket{instance=~\"$instance\"}[$__interval]))",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces query duration",
               "refId": "A"
             }
@@ -8720,7 +8592,6 @@
               "expr": "histogram_quantile(1,rate(alertmanager_silences_query_duration_seconds_bucket{instance=~\"$instance\"}[$__interval]))",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces query duration",
               "refId": "A"
             }
@@ -8822,7 +8693,6 @@
               "expr": "histogram_quantile(1,rate(alertmanager_silences_query_duration_seconds_bucket{instance=~\"$instance\"}[$__interval]))",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces query duration",
               "refId": "A"
             }
@@ -8923,7 +8793,6 @@
               "expr": "alertmanager_silences_snapshot_size_bytes{instance=~\"$instance\"}",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces snapshot size",
               "refId": "A"
             }
@@ -9025,7 +8894,6 @@
               "expr": "alertmanager_silences_snapshot_size_bytes{instance=~\"$instance\"}",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces snapshot size",
               "refId": "A"
             }
@@ -9127,7 +8995,6 @@
               "expr": "alertmanager_silences_snapshot_size_bytes{instance=~\"$instance\"}",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces snapshot size",
               "refId": "A"
             }
@@ -9229,7 +9096,6 @@
               "expr": "alertmanager_silences_snapshot_size_bytes{instance=~\"$instance\"}",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces snapshot size",
               "refId": "A"
             }
@@ -9330,7 +9196,6 @@
               "expr": "alertmanager_silences_snapshot_duration_seconds{instance=~\"$instance\", quantile=\"0.99\"}",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces snapshot duration",
               "refId": "A"
             }
@@ -9432,7 +9297,6 @@
               "expr": "alertmanager_silences_snapshot_duration_seconds{instance=~\"$instance\", quantile=\"0.99\"}",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces snapshot duration",
               "refId": "A"
             }
@@ -9534,7 +9398,6 @@
               "expr": "alertmanager_silences_snapshot_duration_seconds{instance=~\"$instance\", quantile=\"0.99\"}",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces snapshot duration",
               "refId": "A"
             }
@@ -9636,7 +9499,6 @@
               "expr": "alertmanager_silences_snapshot_duration_seconds{instance=~\"$instance\", quantile=\"0.99\"}",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces snapshot duration",
               "refId": "A"
             }
@@ -9737,7 +9599,6 @@
               "expr": "alertmanager_silences_gc_duration_seconds{instance=~\"$instance\"}",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces GC  duration",
               "refId": "A"
             }
@@ -9839,7 +9700,6 @@
               "expr": "alertmanager_silences_gc_duration_seconds{instance=~\"$instance\"}",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces GC  duration",
               "refId": "A"
             }
@@ -9941,7 +9801,6 @@
               "expr": "alertmanager_silences_gc_duration_seconds{instance=~\"$instance\"}",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces GC  duration",
               "refId": "A"
             }
@@ -10043,7 +9902,6 @@
               "expr": "alertmanager_silences_gc_duration_seconds{instance=~\"$instance\"}",
               "format": "time_series",
               "hide": false,
-              "intervalFactor": 1,
               "legendFormat": "Silecnces GC  duration",
               "refId": "A"
             }
@@ -10174,7 +10032,6 @@
                 }
               ],
               "interval": "",
-              "intervalFactor": 1,
               "legendFormat": "{{instance}}",
               "orderByTime": "ASC",
               "policy": "default",
@@ -10199,7 +10056,6 @@
             {
               "expr": "max(kube_pod_container_resource_limits_cpu_cores{pod=~\"$instance\"}) by (pod)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Limit {{pod}}",
               "refId": "B"
             }
@@ -10318,7 +10174,6 @@
                 }
               ],
               "interval": "",
-              "intervalFactor": 1,
               "legendFormat": "{{instance}}",
               "orderByTime": "ASC",
               "policy": "default",
@@ -10343,7 +10198,6 @@
             {
               "expr": "max(kube_pod_container_resource_limits_cpu_cores{pod=~\"$instance\"}) by (pod)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Limit {{pod}}",
               "refId": "B"
             }
@@ -10462,7 +10316,6 @@
                 }
               ],
               "interval": "",
-              "intervalFactor": 1,
               "legendFormat": "{{instance}}",
               "orderByTime": "ASC",
               "policy": "default",
@@ -10487,7 +10340,6 @@
             {
               "expr": "max(kube_pod_container_resource_limits_cpu_cores{pod=~\"$instance\"}) by (pod)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Limit {{pod}}",
               "refId": "B"
             }
@@ -10606,7 +10458,6 @@
                 }
               ],
               "interval": "",
-              "intervalFactor": 1,
               "legendFormat": "{{instance}}",
               "orderByTime": "ASC",
               "policy": "default",
@@ -10631,7 +10482,6 @@
             {
               "expr": "max(kube_pod_container_resource_limits_cpu_cores{pod=~\"$instance\"}) by (pod)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Limit {{pod}}",
               "refId": "B"
             }
@@ -10734,14 +10584,12 @@
               "format": "time_series",
               "hide": false,
               "interval": "",
-              "intervalFactor": 1,
               "legendFormat": "{{ instance }}",
               "refId": "E"
             },
             {
               "expr": "max(kube_pod_container_resource_limits_memory_bytes{pod=~\"$instance\"}) by (pod)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Limit {{ pod }}",
               "refId": "A"
             }
@@ -10846,14 +10694,12 @@
               "format": "time_series",
               "hide": false,
               "interval": "",
-              "intervalFactor": 1,
               "legendFormat": "{{ instance }}",
               "refId": "E"
             },
             {
               "expr": "max(kube_pod_container_resource_limits_memory_bytes{pod=~\"$instance\"}) by (pod)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Limit {{ pod }}",
               "refId": "A"
             }
@@ -10958,14 +10804,12 @@
               "format": "time_series",
               "hide": false,
               "interval": "",
-              "intervalFactor": 1,
               "legendFormat": "{{ instance }}",
               "refId": "E"
             },
             {
               "expr": "max(kube_pod_container_resource_limits_memory_bytes{pod=~\"$instance\"}) by (pod)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Limit {{ pod }}",
               "refId": "A"
             }
@@ -11070,14 +10914,12 @@
               "format": "time_series",
               "hide": false,
               "interval": "",
-              "intervalFactor": 1,
               "legendFormat": "{{ instance }}",
               "refId": "E"
             },
             {
               "expr": "max(kube_pod_container_resource_limits_memory_bytes{pod=~\"$instance\"}) by (pod)",
               "format": "time_series",
-              "intervalFactor": 1,
               "legendFormat": "Limit {{ pod }}",
               "refId": "A"
             }
